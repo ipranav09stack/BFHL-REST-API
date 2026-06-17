@@ -1,0 +1,1 @@
+export const MAX_SYNC_PAYLOAD_SIZE = 10000;
