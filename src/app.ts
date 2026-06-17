@@ -3,6 +3,7 @@ import cors from 'cors';
 import { logger } from './utils/logger';
 import { errorMiddleware } from './middlewares/error.middleware';
 import bfhlRoutes from './routes/bfhl.routes';
+import healthRoute from './routes/health.routes'
 
 const app: Application = express();
 
@@ -26,6 +27,7 @@ app.use((req: Request, res: Response, next: NextFunction) => {
 
 // Routes
 app.use('/bfhl', bfhlRoutes);
+app.use('/health', healthRoute)
 
 // Health Check
 app.get('/health', (req, res) => {
